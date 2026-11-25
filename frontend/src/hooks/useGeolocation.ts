@@ -9,19 +9,17 @@ interface GeolocationState {
   loading: boolean;
 }
 
+const SUPPORTED = typeof navigator !== 'undefined' && 'geolocation' in navigator;
+
 export function useGeolocation(): GeolocationState {
-  const [state, setState] = useState<GeolocationState>({
-    latitude: null,
-    longitude: null,
-    error: null,
-    loading: true,
-  });
+  const [state, setState] = useState<GeolocationState>(() =>
+    SUPPORTED
+      ? { latitude: null, longitude: null, error: null, loading: true }
+      : { ...FALLBACK, error: 'Geolocation not supported', loading: false }
+  );
 
   useEffect(() => {
-    if (!navigator.geolocation) {
-      setState({ ...FALLBACK, error: 'Geolocation not supported', loading: false });
-      return;
-    }
+    if (!SUPPORTED) return;
 
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {

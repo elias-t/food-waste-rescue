@@ -106,3 +106,6 @@ out/
 ## Logs
 *.log
 logs/
+
+## Claude Code local settings
+.claude/settings.local.json
